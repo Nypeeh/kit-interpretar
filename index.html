@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Interpretar 2.0 · Estación de Impresión y Entrenador Interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffafd; --surface:#ffffff; --plum:#7a5f87; --plum-dark:#553d63; --plum-soft:#f6effa;
+  --rose:#a5767e; --rose-soft:#fbf0f2; --blue:#0b7fc4; --blue-dark:#085a8f; --blue-soft:#eaf6ff;
+  --gold:#f2b632; --gold-soft:#fff8e1; --green:#1f9d68; --green-soft:#e8f8f0;
+  --ink:#2c2233; --muted:#6b5c75; --border:#e6daec;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito','Trebuchet MS',sans-serif;background:var(--bg);color:var(--ink);
+  min-height:100vh;padding-bottom:64px;line-height:1.5;
+}
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(255,250,253,0.95);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--border);padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo-badge{
+  width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--plum),var(--blue));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 10px rgba(122,95,135,0.28);
+}
+.brand b{font-family:'Poppins',sans-serif;font-size:18px;color:var(--plum-dark);display:block;line-height:1.1;}
+.brand small{font-size:11.5px;color:var(--muted);font-weight:700;}
+.top-right{display:flex;align-items:center;gap:8px;}
+.stars-pill{
+  background:var(--gold-soft);border:2px solid var(--gold);color:#7a5005;
+  padding:5px 12px;border-radius:99px;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:800;
+}
+.support-btn{
+  background:#fff;color:var(--plum-dark);border:2px solid var(--plum);border-radius:99px;
+  padding:6px 14px;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.support-btn:hover{background:var(--plum);color:#fff;}
+
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px;}
+.hero{
+  background:linear-gradient(135deg,#7a5f87 0%,#5c426b 55%,#0b7fc4 100%);
+  color:#fff;border-radius:24px;padding:26px 24px;display:grid;grid-template-columns:1.25fr 0.75fr;gap:20px;
+  box-shadow:0 14px 32px rgba(85,61,99,0.22);position:relative;overflow:hidden;
+}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:20px 18px;}}
+.hero-pill{
+  display:inline-block;background:var(--gold);color:#2c2233;font-family:'Poppins',sans-serif;
+  font-size:11.5px;font-weight:900;padding:4px 13px;border-radius:99px;letter-spacing:0.5px;margin-bottom:10px;
+}
+.hero h1{font-family:'Poppins',sans-serif;font-size:32px;line-height:1.12;margin-bottom:10px;}
+.hero p{font-size:15px;color:#f7f2fa;margin-bottom:16px;font-weight:600;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+  border:none;border-radius:13px;padding:11px 17px;font-family:'Poppins',sans-serif;
+  font-weight:800;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.btn.gold{background:var(--gold);color:#2c2233;box-shadow:0 4px 0 #c98e14;}
+.btn.gold:hover{transform:translateY(-1px);background:#f7c348;}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-dark);}
+.btn.blue:hover{transform:translateY(-1px);background:#128fd9;}
+.btn.plum{background:var(--plum);color:#fff;box-shadow:0 4px 0 var(--plum-dark);}
+.btn.plum:hover{transform:translateY(-1px);background:#8b6d99;}
+.btn.ghost{background:rgba(255,255,255,0.16);color:#fff;border:2px solid rgba(255,255,255,0.45);}
+.btn.ghost:hover{background:rgba(255,255,255,0.26);}
+.btn.outline{background:#fff;color:var(--plum-dark);border:2px solid var(--border);}
+.btn.outline:hover{border-color:var(--plum);background:var(--plum-soft);}
+
+.hero-stats{
+  background:rgba(255,255,255,0.14);border:2px solid rgba(255,255,255,0.28);border-radius:18px;
+  padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;backdrop-filter:blur(4px);
+}
+.hstat{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.94);color:var(--ink);padding:10px 12px;border-radius:12px;}
+.hstat span{font-size:22px;}
+.hstat b{display:block;font-family:'Poppins',sans-serif;font-size:13.5px;color:var(--plum-dark);}
+.hstat small{font-size:11.5px;color:var(--muted);font-weight:700;}
+
+.mode-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px;}
+.mtab{
+  flex:1;min-width:180px;background:#fff;border:2.5px solid var(--border);border-radius:15px;
+  padding:12px 16px;font-family:'Poppins',sans-serif;font-weight:800;font-size:14px;color:var(--plum-dark);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;
+}
+.mtab:hover{border-color:var(--plum);}
+.mtab.active{background:var(--blue);color:#fff;border-color:var(--blue-dark);box-shadow:0 6px 16px rgba(11,127,196,0.24);}
+
+.panel{display:none;}
+.panel.active{display:block;}
+.card-box{background:#fff;border:2px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(85,61,99,0.06);margin-bottom:16px;}
+.sec-h{font-family:'Poppins',sans-serif;font-size:22px;color:var(--plum-dark);margin-bottom:4px;}
+.sec-p{font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:600;}
+
+/* Level Pills & Progress */
+.lvl-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.lpill{
+  background:#fff;border:2px solid var(--border);border-radius:99px;padding:8px 16px;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:13px;color:var(--plum-dark);cursor:pointer;
+}
+.lpill.active{background:var(--plum);color:#fff;border-color:var(--plum-dark);}
+.prog-wrap{background:var(--plum-soft);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.prog-bar-bg{flex:1;min-width:180px;height:14px;background:#e4d6ec;border-radius:99px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:99px;transition:.3s;}
+
+/* Challenge Grid */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;}
+.ch-card{
+  background:#fff;border:2px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;
+  transition:.15s;display:flex;flex-direction:column;
+}
+.ch-card:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 20px rgba(11,127,196,0.14);}
+.ch-card.done{border-color:var(--green);}
+.ch-thumb{height:132px;background:#f7f2fa;overflow:hidden;position:relative;}
+.ch-num-tag{
+  position:absolute;top:8px;left:8px;background:var(--gold);color:#2c2233;
+  font-family:'Poppins',sans-serif;font-weight:900;font-size:11px;padding:2px 9px;border-radius:99px;
+}
+.ch-done-tag{
+  position:absolute;top:8px;right:8px;background:var(--green);color:#fff;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;padding:2px 9px;border-radius:99px;
+}
+.ch-info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1;}
+.ch-info small{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;}
+.ch-info b{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--ink);line-height:1.25;}
+
+/* Active Challenge Reader */
+.reader-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.reader-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:18px;align-items:start;}
+@media(max-width:860px){.reader-grid{grid-template-columns:1fr;}}
+.story-art{height:230px;border-radius:16px;overflow:hidden;border:3px solid var(--blue);margin-bottom:12px;background:#fff;}
+.story-text p{font-size:16px;line-height:1.68;margin-bottom:11px;color:#241c2b;font-weight:600;}
+.clue-hl{
+  background:var(--gold);color:#2c2233;padding:2px 5px;border-radius:6px;font-weight:800;
+  box-shadow:0 0 0 3px rgba(242,182,50,0.35);animation:pulseClue 1.2s ease-in-out 2;
+}
+@keyframes pulseClue{0%,100%{background:#f2b632;}50%{background:#ffe680;}}
+.mini-info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+@media(max-width:560px){.mini-info-row{grid-template-columns:1fr;}}
+.mini-pill-box{background:var(--blue-soft);border:1.5px solid #bfe0f5;border-radius:12px;padding:10px 12px;font-size:12.5px;}
+.mini-pill-box.gold{background:var(--gold-soft);border-color:var(--gold);}
+.mini-pill-box b{display:block;font-family:'Poppins',sans-serif;font-size:11.5px;color:var(--blue-dark);margin-bottom:3px;}
+.mini-pill-box.gold b{color:#8f5e06;}
+
+.q-box{background:var(--plum-soft);border:2px solid var(--border);border-radius:18px;padding:16px;}
+.q-step-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.skill-badge{background:var(--plum);color:#fff;font-family:'Poppins',sans-serif;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;}
+.q-prompt{font-family:'Poppins',sans-serif;font-size:16.5px;color:var(--ink);margin-bottom:12px;line-height:1.35;}
+.opt-btn{
+  width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:12px;
+  padding:11px 13px;margin-bottom:8px;font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:800;
+  color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px;transition:.12s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft);}
+.opt-btn.ok{background:var(--green-soft);border-color:var(--green);color:#115e3d;}
+.opt-btn.bad{background:#fff2f2;border-color:#d9534f;color:#8f2424;}
+.opt-letter{
+  width:26px;height:26px;border-radius:50%;background:var(--plum-soft);color:var(--plum-dark);
+  font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.feedback-box{border-radius:12px;padding:11px 13px;margin-top:8px;font-size:13.5px;font-weight:700;display:none;}
+.feedback-box.show{display:block;}
+.feedback-box.ok{background:var(--green-soft);border:2px solid var(--green);color:#115e3d;}
+.feedback-box.hint{background:var(--gold-soft);border:2px solid var(--gold);color:#6e4704;}
+
+/* PDF Print Station */
+.dl-section-hdr{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin:18px 0 12px;padding-bottom:6px;border-bottom:2.5px solid var(--border);
+}
+.dl-section-hdr h3{font-family:'Poppins',sans-serif;font-size:18px;color:var(--plum-dark);}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+.dl-card{
+  background:#fff;border:2px solid var(--border);border-radius:16px;padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.dl-card.featured{border-color:var(--blue);background:linear-gradient(180deg,#ffffff,#f3faff);}
+.dl-card.super{border-color:var(--gold);background:linear-gradient(180deg,#ffffff,#fffcf2);}
+.dl-tag{display:inline-block;background:var(--plum);color:#fff;font-family:'Poppins',sans-serif;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:6px;}
+.dl-tag.blue{background:var(--blue);}
+.dl-tag.gold{background:var(--gold);color:#2c2233;}
+.dl-card h4{font-family:'Poppins',sans-serif;font-size:16px;color:var(--ink);margin-bottom:4px;line-height:1.25;}
+.dl-card p{font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;}
+.dl-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.dl-btns .btn{flex:1;padding:9px 10px;font-size:12.5px;}
+
+/* Parent Summary */
+.parent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}
+.pstat{background:var(--plum-soft);border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center;}
+.pstat b{display:block;font-family:'Poppins',sans-serif;font-size:26px;color:var(--blue);}
+.pstat span{font-size:12.5px;font-weight:800;color:var(--plum-dark);}
+
+/* Footer & Modals */
+.footer{
+  max-width:1080px;margin:26px auto 0;padding:16px;border-top:2px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:12.5px;color:var(--muted);font-weight:700;
+}
+.modal-bg{position:fixed;inset:0;background:rgba(36,24,46,0.72);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border:3px solid var(--plum);border-radius:20px;max-width:500px;width:100%;padding:22px;position:relative;box-shadow:0 20px 48px rgba(44,34,51,0.35);}
+.modal h2{font-family:'Poppins',sans-serif;font-size:21px;color:var(--plum-dark);margin-bottom:8px;}
+.modal p{font-size:14px;color:var(--ink);margin-bottom:12px;font-weight:600;}
+.m-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;background:var(--plum-soft);color:var(--plum-dark);font-weight:900;cursor:pointer;}
+.step-dots{display:flex;gap:6px;margin-bottom:12px;}
+.sdot{height:6px;flex:1;border-radius:99px;background:#e6daec;}
+.sdot.on{background:var(--blue);}
+.faq-card{background:var(--plum-soft);border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:13px;line-height:1.45;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-badge">📘</div>
+    <div>
+      <b>KIT INTERPRETAR 2.0</b>
+      <small>Comprensión Lectora · 7 a 12 años · PDFs + App</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="stars-pill" id="topStars">⭐ 0 estrellas</span>
+    <button class="support-btn" id="openSupportTop">💬 Soporte Rápido</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="hero-pill">ACCESO COMPLETO · IMPRIME EN CASA O ENTRENA EN PANTALLA</span>
+      <h1>10 minutos al día para leer y entender de verdad</h1>
+      <p>Todo tu <b>Kit Interpretar 2.0</b> en un solo lugar: descarga los <b>3 Cuadernos Progresivos</b> + <b>6 Bonos y Superbonos</b> en A4 o Carta, o practica hoy mismo en el <b>Entrenador Interactivo con pistas resaltadas en el texto</b>.</p>
+      <div class="hero-actions">
+        <button class="btn gold" onclick="switchMode('trainer')">🎮 Entrenar 10 min en Pantalla</button>
+        <button class="btn ghost" onclick="switchMode('prints')">🖨️ Descargar PDFs (A4 / Carta)</button>
+        <button class="btn ghost" onclick="switchMode('test')">🧭 Test de Nivel (5 min)</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span>📚</span><div><b>3 Niveles Progresivos (7–12 años)</b><small>30 desafíos ilustrados + Clave de Respuestas</small></div></div>
+      <div class="hstat"><span>🎁</span><div><b>6 Bonos + Superbono +100 Tarjetas</b><small>Incluye Test, Diario 30 Días y Letra Cursiva</small></div></div>
+      <div class="hstat"><span>💡</span><div><b>Pista Inteligente en el Texto</b><small>Enseña a encontrar la respuesta sin regaños</small></div></div>
+    </div>
+  </section>
+
+  <nav class="mode-tabs">
+    <button class="mtab active" data-mode="trainer" onclick="switchMode('trainer')">🎮 Entrenador Interactivo</button>
+    <button class="mtab" data-mode="prints" onclick="switchMode('prints')">🖨️ Estación de Impresión (20 PDFs)</button>
+    <button class="mtab" data-mode="test" onclick="switchMode('test')">🧭 Test de Nivel Rápido</button>
+    <button class="mtab" data-mode="parent" onclick="switchMode('parent')">👩‍👧 Resumen para Mamá / Papá</button>
+  </nav>
+
+  <!-- MODE 1: INTERACTIVE TRAINER -->
+  <section class="panel active" id="mode-trainer">
+    <div class="card-box" id="trainerListWrap">
+      <h2 class="sec-h">Elige el nivel y comienza el desafío de hoy</h2>
+      <p class="sec-p">Cada lectura dura menos de 10 minutos. Si tu hijo se equivoca en una pregunta, el entrenador resalta en amarillo la pista exacta dentro del texto.</p>
+
+      <div class="lvl-bar">
+        <button class="lpill active" data-lvl="1" onclick="setLevel(1)">🌱 Nivel 1 · 7–8 años</button>
+        <button class="lpill" data-lvl="2" onclick="setLevel(2)">🧭 Nivel 2 · 9–10 años</button>
+        <button class="lpill" data-lvl="3" onclick="setLevel(3)">🚀 Nivel 3 · 11–12 años</button>
+      </div>
+
+      <div class="prog-wrap">
+        <strong id="progLabel" style="font-size:13.5px;color:var(--plum-dark);">Progreso del nivel: 0 / 10 desafíos</strong>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" id="progFill" style="width:0%;"></div></div>
+        <button class="btn outline" style="padding:6px 12px;font-size:12px;" onclick="switchMode('test')">¿Dudas del nivel? Hacer Test →</button>
+      </div>
+
+      <div class="ch-grid" id="challengeGrid"></div>
+    </div>
+
+    <div class="card-box" id="trainerReaderWrap" style="display:none;">
+      <div class="reader-top">
+        <button class="btn outline" onclick="closeChallenge()">← Volver a la lista</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="skill-badge" id="rTheme">TEMA</span>
+          <span class="stars-pill" id="rDesBadge">DESAFÍO 1</span>
+        </div>
+      </div>
+      <h2 class="sec-h" id="rTitle" style="font-size:25px;color:var(--blue);margin-bottom:12px;"></h2>
+      <div class="reader-grid">
+        <div>
+          <div class="story-art" id="rArt"></div>
+          <div class="story-text" id="rText"></div>
+          <div class="mini-info-row">
+            <div class="mini-pill-box"><b>📖 PALABRAS CLAVE</b><div id="rVocab"></div></div>
+            <div class="mini-pill-box gold"><b>💡 DATO CURIOSO</b><div id="rCurio"></div></div>
+          </div>
+        </div>
+        <div class="q-box" id="rQuizBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: PRINT STATION (20 PDFs A4 & CARTA) -->
+  <section class="panel" id="mode-prints">
+    <div class="card-box">
+      <h2 class="sec-h">🖨️ Estación de Impresión · Descarga en A4 o Carta</h2>
+      <p class="sec-p">Todos los cuadernos y bonos están listos para imprimir en casa o en cualquier papelería. Elige <b>Carta</b> (México, EE. UU., Centroamérica) o <b>A4</b> (Sudamérica y España).</p>
+
+      <div class="dl-section-hdr">
+        <h3>📘 1. Cuadernos Principales Progresivos (Con Clave de Respuestas)</h3>
+        <span style="font-size:12px;font-weight:800;color:var(--blue);">30 Desafíos Ilustrados · 23 págs. c/u</span>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-tag blue">NIVEL 1 · 7 A 8 AÑOS</span>
+            <h4>Cuaderno Nivel 1 — Primeros Pasos</h4>
+            <p>Desafíos 1 al 10 ilustrados (<i>El secreto de las luciérnagas</i>, <i>La llave de la biblioteca</i> y 8 más) + hojas «¡Ahora te toca a ti!» + Clave de Respuestas.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn blue" href="pdfs/cuaderno-nivel-1-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn gold" href="pdfs/cuaderno-nivel-1-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-tag">NIVEL 2 · 9 A 10 AÑOS</span>
+            <h4>Cuaderno Nivel 2 — Exploradores</h4>
+            <p>Desafíos 11 al 20 ilustrados (<i>¿Qué ocurre dentro de un volcán?</i>, <i>¿Por qué el mar es salado?</i>, <i>Selva amazónica</i>, <i>Sombras gigantes</i> y 6 más) + Clave.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn blue" href="pdfs/cuaderno-nivel-2-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn gold" href="pdfs/cuaderno-nivel-2-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-tag" style="background:var(--rose);">NIVEL 3 · 11 A 12 AÑOS</span>
+            <h4>Cuaderno Nivel 3 — Lectores Autónomos</h4>
+            <p>Desafíos 21 al 30 ilustrados (<i>La Estación Espacial Internacional</i>, <i>¿Cómo nace un videojuego?</i>, <i>Desierto de Atacama</i> y 7 más) + Clave.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn blue" href="pdfs/cuaderno-nivel-3-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn gold" href="pdfs/cuaderno-nivel-3-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-section-hdr">
+        <h3>🎁 2. Tus 5 Bonos Incluidos para Familias y Niños</h3>
+        <span style="font-size:12px;font-weight:800;color:var(--plum);">100% originales · Listos para imprimir</span>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag blue">BONO #1 · ORIENTATIVO</span>
+            <h4>Test de Nivel de Comprensión Lectora</h4>
+            <p>Autoaplicable en casa en 10 minutos con 3 lecturas graduadas, tabla simple de puntaje y clave para saber por qué nivel empezar.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn plum" href="pdfs/bono-01-test-de-nivel-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn outline" href="pdfs/bono-01-test-de-nivel-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag">BONO #2 · PARA MAMÁ Y PAPÁ</span>
+            <h4>El Arte de Leer Juntos</h4>
+            <p>Rutina diaria de 10 minutos sin peleas, 30 preguntas mágicas (antes, durante y después de leer) y frases de apoyo práctico.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn plum" href="pdfs/bono-02-el-arte-de-leer-juntos-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn outline" href="pdfs/bono-02-el-arte-de-leer-juntos-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag blue">BONO #3 · 30 DÍAS + DIPLOMA</span>
+            <h4>Diario de Lectura (Bitácora del Pequeño Lector)</h4>
+            <p>Mapa de 30 estrellas, 30 fichas diarias imprimibles (título, personajes, palabra nueva, opinión y dibujo) + Diploma oficial.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn plum" href="pdfs/bono-03-diario-de-lectura-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn outline" href="pdfs/bono-03-diario-de-lectura-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag" style="background:var(--rose);">BONO #4 · CRITERIOS POR EDAD</span>
+            <h4>Guía para Elegir Buenos Libros por Edad</h4>
+            <p>Regla de los 5 dedos en 60 segundos, guía para 7–8, 9–10 y 11–12 años y mapa de intereses para niños que dicen «no me gusta leer».</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn plum" href="pdfs/bono-04-guia-elegir-libros-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn outline" href="pdfs/bono-04-guia-elegir-libros-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag">BONO #5 · 24 JUEGOS REALES</span>
+            <h4>Guía de la Interpretación en el Día a Día</h4>
+            <p>24 microjuegos cotidianos para entrenar comprensión sin cuadernos: en la cocina, supermercado, viajes y en familia.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn plum" href="pdfs/bono-05-interpretacion-dia-a-dia-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn outline" href="pdfs/bono-05-interpretacion-dia-a-dia-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-section-hdr">
+        <h3>⭐ 3. Superbonos Extra (+100 Tarjetas + Letra Cursiva)</h3>
+        <span style="font-size:12px;font-weight:800;color:#9e6908;">Material extra incluido sin costo</span>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card super">
+          <div>
+            <span class="dl-tag gold">SUPERBONO #1 · 108 CARDS RECORTABLES</span>
+            <h4>Banco Extra de +100 Lecturas, Tarjetas y Desafíos</h4>
+            <p>108 tarjetas recortables (9 por hoja: 36 Curiosidades, 36 Detectives de Inferencia y 36 Vocabulario/Lógica) con respuesta girada al pie.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn gold" href="pdfs/superbono-banco-100-tarjetas-y-desafios-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn blue" href="pdfs/superbono-banco-100-tarjetas-y-desafios-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+        <div class="dl-card super">
+          <div>
+            <span class="dl-tag gold">SUPERBONO #2 · LECTURA Y TRAZOS</span>
+            <h4>Cuaderno de Comprensión en Letra Cursiva</h4>
+            <p>Calentamiento de trazos fluidos + 10 lecturas breves en letra cursiva clara con renglones guiados para practicar lectura y escritura.</p>
+          </div>
+          <div class="dl-btns">
+            <a class="btn gold" href="pdfs/superbono-cuaderno-letra-cursiva-A4.pdf" download>⬇️ PDF A4</a>
+            <a class="btn blue" href="pdfs/superbono-cuaderno-letra-cursiva-Carta.pdf" download>⬇️ PDF Carta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 3: INTERACTIVE 5-MIN PLACEMENT TEST -->
+  <section class="panel" id="mode-test">
+    <div class="card-box" id="testWrap"></div>
+  </section>
+
+  <!-- MODE 4: PARENT SUMMARY -->
+  <section class="panel" id="mode-parent">
+    <div class="card-box" id="parentWrap"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Kit Interpretar 2.0 · Acceso vitalicio para uso familiar y personal. Guarda esta página en tus favoritos.</span>
+  <button class="support-btn" id="openSupportFooter">💬 ¿Necesitas ayuda? Soporte Rápido</button>
+</footer>
+
+<!-- 3-Step Interactive Micro-Onboarding -->
+<div class="modal-bg" id="onbModal">
+  <div class="modal">
+    <button class="m-close" onclick="closeOnb()">✕</button>
+    <div class="step-dots"><div class="sdot on" id="sd1"></div><div class="sdot" id="sd2"></div><div class="sdot" id="sd3"></div></div>
+    <h2 id="onbTitle">¡Bienvenida a Kit Interpretar 2.0!</h2>
+    <p id="onbBody">En menos de 2 minutos elegirás el nivel ideal de tu hijo y probarás su primer desafío con pistas inteligentes.</p>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;">
+      <button class="btn outline" onclick="closeOnb()">Omitir</button>
+      <button class="btn blue" id="onbNext" onclick="nextOnb()">Siguiente (1/3) →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Permanent Support Modal -->
+<div class="modal-bg" id="supportModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <button class="m-close" onclick="document.getElementById('supportModal').classList.remove('open')">✕</button>
+    <h2>💬 Soporte Rápido · Kit Interpretar 2.0</h2>
+    <p>¿Dudas con tu acceso o la app? Aquí tienes respuestas inmediatas para disfrutar tu material hoy mismo:</p>
+    <div class="faq-card"><b>1. ¿No tengo impresora en casa? ¡Cero problema!</b><br>Puedes usar el <b>Entrenador Interactivo en Pantalla</b> (pestaña 1) en cualquier celular, tablet o computadora con los 30 desafíos ilustrados, pistas resaltadas y estrellas de progreso.</div>
+    <div class="faq-card"><b>2. ¿Elijo PDF A4 o Carta para imprimir?</b><br>En México, EE. UU. y Centroamérica elige <b>Carta</b>. En Argentina, Chile, Colombia, Perú y España elige <b>A4</b>. Puedes imprimir en casa o en cualquier papelería.</div>
+    <div class="faq-card"><b>3. ¿Necesitas ayuda adicional con tu pedido?</b><br>Guarda este enlace en favoritos (tu acceso es para siempre). Si necesitas asistencia directa, responde al correo de confirmación de tu compra y nuestro equipo te ayuda rápido.</div>
+    <button class="btn blue" style="width:100%;" onclick="document.getElementById('supportModal').classList.remove('open')">¡Todo claro, volver al Kit!</button>
+  </div>
+</div>
+
+<script src="data-challenges.js"></script>
+<script src="data-art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
