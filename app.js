@@ -319,8 +319,13 @@
   const params = new URLSearchParams(location.search);
   if(params.get('demo') === 'challenge'){
     localStorage.setItem('kit_onb_done','1');
+    state.stars = 14;
+    updateTopStars();
+    document.querySelector('.hero').style.display = 'none';
+    document.querySelector('.mode-tabs').style.display = 'none';
     openChallenge(2);
-    setTimeout(()=>{ showClueManual(); }, 150);
+    window.scrollTo(0, 0);
+    setTimeout(()=>{ showClueManual(); window.scrollTo(0, 0); }, 100);
   } else if(!localStorage.getItem('kit_onb_done')){
     showOnb();
   }
